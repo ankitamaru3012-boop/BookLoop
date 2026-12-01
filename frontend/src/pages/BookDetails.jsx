@@ -55,9 +55,13 @@ function BookDetails() {
             <div className="details-image">
               {book.image ? (
                 <img
-                  src={`http://localhost/BookLoop/backend/${book.image}`}
+                  src={
+                    book.image && book.image.startsWith("http")
+                      ? book.image
+                      : `http://localhost/BookLoop/backend/${book.image}`
+                  }
                   alt={book.title}
-                />
+                />  
               ) : (
                 <span>📖</span>
               )}

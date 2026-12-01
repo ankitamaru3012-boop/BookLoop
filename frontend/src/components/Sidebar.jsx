@@ -1,5 +1,5 @@
 import "./Sidebar.css";
-import { Link } from "react-router-dom"; 
+import { Link } from "react-router-dom";
 
 function Sidebar() {
   return (
@@ -13,9 +13,15 @@ function Sidebar() {
         <li>
           <Link to="/browse-books">Browse Books</Link>
         </li>
-        <li>Exchange</li>
-        <li>Donation</li>
-        <li>Low-cost Selling</li>
+        <li>
+          <Link to="/browse-books?type=Exchange">Exchange</Link>
+        </li>
+        <li>
+          <Link to="/browse-books?type=Donation">Donation</Link>
+        </li>
+        <li>
+          <Link to="/browse-books?type=Selling">Low-cost Selling</Link>
+        </li>
         <li>
           <Link to="/list-book">List a Book</Link>
         </li>
@@ -23,8 +29,8 @@ function Sidebar() {
           <Link to="/my-requests">My Requests</Link>
         </li>
         <li>
-    <Link to="/received-requests">Received Requests</Link>
-</li>
+          <Link to="/received-requests">Received Requests</Link>
+        </li>
       </ul>
     </aside>
   );

@@ -18,7 +18,11 @@ function BookList({ books }) {
                 <div className="book-cover-icon">
                   {book.image ? (
                     <img
-                      src={`http://localhost/BookLoop/backend/${book.image}`}
+                      src={
+                        book.image && book.image.startsWith("http")
+                          ? book.image
+                          : `http://localhost/BookLoop/backend/${book.image}`
+                      }
                       alt={book.title}
                     />
                   ) : (
