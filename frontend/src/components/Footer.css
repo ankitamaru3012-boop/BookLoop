@@ -40,3 +40,24 @@
   font-size: 13px;
   color: #d5ddd7;
 }
+
+
+.site-footer a {
+    color: #E8D8C5;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.site-footer a:hover {
+    color: var(--accent);
+    padding-left: 5px;
+}
+
+.site-footer h5 a {
+    color: var(--white);
+}
+
+.site-footer h5 a:hover {
+    color: var(--accent);
+    padding-left: 0;
+}
