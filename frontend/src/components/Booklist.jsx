@@ -1,5 +1,5 @@
-
 import "./BookList.css";
+import { Link } from "react-router-dom";
 
 function BookList({ books }) {
   return (
@@ -13,30 +13,40 @@ function BookList({ books }) {
         {books.map((book) => (
           <div className="col-md-4" key={book.book_id}>
             <div className="bookcard h-100">
-
               <div className="book-cover">
-                <span className="book-category">
-                  {book.category}
-                </span>
-                <div className="book-cover-icon">📖</div>
+                <span className="book-category">{book.category}</span>
+                <div className="book-cover-icon">
+                  {book.image ? (
+                    <img
+                      src={`http://localhost/BookLoop/backend/${book.image}`}
+                      alt={book.title}
+                    />
+                  ) : (
+                    <span className="book-placeholder">📖</span>
+                  )}
+                </div>
               </div>
 
               <div className="book-info">
                 <h5>{book.title}</h5>
                 <p className="book-author">By {book.author}</p>
 
-                <div className="book-type">
-                  {book.book_type}
-                </div>
+                <div className="book-type">{book.book_type}</div>
 
                 <div className="book-bottom">
                   <span className="book-price">
-                   {Number(book.price) === 0 ? "Free" : `₹${book.price}`}
+                    {Number(book.price) === 0 ? "Free" : `₹${book.price}`}
                   </span>
                   <span className="book-label">Available</span>
                 </div>
-              </div>
 
+                <Link
+                  to={`/book-details/${book.book_id}`}
+                  className="view-more-btn"
+                >
+                  View More
+                </Link>
+              </div>
             </div>
           </div>
         ))}

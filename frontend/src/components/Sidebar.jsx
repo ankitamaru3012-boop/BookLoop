@@ -19,7 +19,12 @@ function Sidebar() {
         <li>
           <Link to="/list-book">List a Book</Link>
         </li>
-        <li>My Requests</li>
+        <li>
+          <Link to="/my-requests">My Requests</Link>
+        </li>
+        <li>
+    <Link to="/received-requests">Received Requests</Link>
+</li>
       </ul>
     </aside>
   );
